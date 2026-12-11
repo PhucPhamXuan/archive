@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góc Kỷ Niệm Lớp 9/8</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts hỗ trợ tiếng Việt mượt mà -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Hiệu ứng pháo giấy khi mở kho lưu trữ -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        handwriting: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        porcelain: {
+                            50: '#FFFFFF',
+                            100: '#F4F7FB',
+                            200: '#E6EEF8',
+                            300: '#D0DFEF',
+                        },
+                        cobalt: {
+                            500: '#2563EB',
+                            600: '#1D4ED8',
+                            700: '#1E40AF',
+                            800: '#1E3A8A',
+                        },
+                        teal: {
+                            400: '#2DD4BF',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                        },
+                        navy: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            600: '#475569',
+                            400: '#64748B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền trắng sứ với họa tiết chấm bi xanh nhạt thanh lịch */
+        body {
+            background-color: #F4F7FB;
+            background-image: 
+                radial-gradient(rgba(37, 99, 235, 0.11) 1px, transparent 0),
+                radial-gradient(rgba(13, 148, 136, 0.08) 1px, transparent 0);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        /* Thẻ ảnh Polaroid thoáng mắt */
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 14px 14px 20px 14px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(37, 99, 235, 0.04);
+            border: 1px solid rgba(208, 223, 239, 0.9);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-6px) rotate(0deg) !important;
+            box-shadow: 0 20px 35px -8px rgba(15, 23, 42, 0.15), 0 8px 16px -4px rgba(37, 99, 235, 0.12);
+            z-index: 10;
+        }
+
+        /* Băng dính pastel xanh dương & xanh ngọc trên đỉnh thẻ ảnh */
+        .washi-tape-blue {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            width: 82px;
+            height: 22px;
+            background-color: rgba(147, 197, 253, 0.55);
+            border-left: 1px dashed rgba(37, 99, 235, 0.35);
+            border-right: 1px dashed rgba(37, 99, 235, 0.35);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .washi-tape-teal {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(1.5deg);
+            width: 82px;
+            height: 22px;
+            background-color: rgba(94, 234, 212, 0.5);
+            border-left: 1px dashed rgba(13, 148, 136, 0.35);
+            border-right: 1px dashed rgba(13, 148, 136, 0.35);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Con dấu sáp xanh hoàng gia viền ánh bạc */
+        .wax-seal-royal {
+            background: radial-gradient(circle at 30% 30%, #2563EB, #1E3A8A);
+            border: 3px solid rgba(226, 232, 240, 0.75);
+            box-shadow: 
+                0 8px 20px rgba(30, 58, 138, 0.45),
+                inset 0 2px 5px rgba(255, 255, 255, 0.35),
+                inset 0 -3px 7px rgba(15, 23, 42, 0.55);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .wax-seal-royal:hover {
+            transform: scale(1.06);
+            box-shadow: 
+                0 12px 28px rgba(37, 99, 235, 0.55),
+                inset 0 2px 7px rgba(255, 255, 255, 0.45);
+        }
+
+        /* Hiệu ứng xuất hiện mượt mà */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes pulseGlowBlue {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+            50% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+        }
+
+        .pulse-glow-blue {
+            animation: pulseGlowBlue 2.5s infinite;
+        }
+
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F7FB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-200 selection:text-navy-900">
+
+    <!-- ==========================================
+         1. MÀN HÌNH MỞ PHONG BÌ LƯU TRỮ
+    =========================================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/95 backdrop-blur-md transition-all duration-700">
+        <!-- Nút bỏ qua nhanh ở góc trên -->
+        <button onclick="openCapsule(false)" class="absolute top-5 right-5 text-porcelain-200/80 hover:text-white text-xs sm:text-sm px-3.5 py-1.5 rounded-full border border-porcelain-200/25 hover:border-porcelain-200/60 transition flex items-center gap-1.5">
+            <span>Vào xem ngay</span>
+            <i class="fa-solid fa-forward-step text-xs"></i>
+        </button>
+
+        <!-- Phong bì lưu trữ -->
+        <div class="relative w-full max-w-lg bg-porcelain-50 rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-porcelain-300 text-center overflow-hidden">
+            <!-- Viền nét đứt trang trí -->
+            <div class="absolute inset-2.5 border border-dashed border-cobalt-600/25 rounded-2xl pointer-events-none"></div>
+
+            <!-- Huy hiệu & Tem lớp -->
+            <div class="flex justify-between items-start mb-6">
+                <div class="text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-cobalt-700 text-xs font-semibold rounded-full border border-blue-200">
+                        <i class="fa-solid fa-folder-open"></i> Lưu Trữ Lớp 9/8
+                    </span>
+                    <p class="text-xs text-navy-400 mt-1.5 font-medium">19/01/2026</p>
+                </div>
+                <div class="w-16 h-20 bg-porcelain-100 border-2 border-dashed border-cobalt-500/40 rounded-lg p-1.5 flex flex-col items-center justify-center rotate-3 shadow-sm">
+                    <i class="fa-solid fa-graduation-cap text-teal-600 text-xl mb-1"></i>
+                    <span class="text-[10px] font-bold text-navy-900 uppercase tracking-tight">Lớp 9/8</span>
+                    <span class="text-[9px] text-navy-400">Cuối Cấp</span>
+                </div>
+            </div>
+
+            <!-- Tiêu đề trên phong bì -->
+            <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-teal-600 mb-1.5">Kho Ảnh & Video Đã Lưu</p>
+            <h1 class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 mb-3 leading-tight">
+                Góc Kỷ Niệm Lớp <span class="text-cobalt-600">9/8</span>
+            </h1>
+            <p class="text-sm sm:text-base text-navy-600 mb-6 max-w-md mx-auto leading-relaxed">
+                Được gửi từ lúc <strong class="text-navy-900">19:15 ngày 19/01/2026</strong> bởi 
+                <span class="font-medium text-cobalt-700 break-all">giaanhthin779@gmail.com</span>. 
+                Toàn bộ ảnh và video năm lớp 9 đã sẵn sàng để mở xem lại.
+            </p>
+
+            <!-- Con dấu sáp xanh hoàng gia -->
+            <div class="flex flex-col items-center justify-center my-4">
+                <button onclick="openCapsule(true)" class="wax-seal-royal pulse-glow-blue w-28 h-28 rounded-full flex flex-col items-center justify-center text-white cursor-pointer group focus:outline-none p-2">
+                    <i class="fa-solid fa-envelope-open-text text-2xl mb-1 group-hover:scale-110 transition-transform"></i>
+                    <span class="text-[11px] font-bold tracking-wide uppercase leading-tight">Mở<br>Xem Lại</span>
+                </button>
+                <span class="text-xs text-navy-400 mt-3">Chạm vào con dấu để mở kho lưu trữ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         2. THANH TIÊU ĐỀ TRÊN CÙNG
+    =========================================== -->
+    <header class="sticky top-0 z-30 bg-porcelain-50/95 backdrop-blur-md border-b border-porcelain-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+            <!-- Biểu tượng & Tên trang -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cobalt-600 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+                    <i class="fa-solid fa-images text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="font-serif font-bold text-lg sm:text-xl text-navy-900 leading-none">
+                            Góc Kỷ Niệm Lớp 9/8
+                        </h2>
+                        <span class="px-2.5 py-0.5 text-[11px] font-semibold bg-blue-50 text-cobalt-700 rounded-full border border-blue-200">
+                            Lưu Trữ 9/8
+                        </span>
+                    </div>
+                    <p class="text-xs text-navy-400 mt-1 truncate max-w-[210px] sm:max-w-sm">
+                        giaanhthin779@gmail.com
+                    </p>
+                </div>
+            </div>
+
+            <!-- Nút xem lại phong bì -->
+            <button onclick="replayIntro()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-navy-600 hover:text-cobalt-700 bg-porcelain-100 hover:bg-porcelain-200 border border-porcelain-300 transition flex items-center gap-2 shrink-0" title="Xem lại màn hình phong bì">
+                <i class="fa-solid fa-envelope-open text-cobalt-600"></i>
+                <span>Xem lại phong bì</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         3. NỘI DUNG CHÍNH
+    =========================================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+        
+        <!-- THẺ GIỚI THIỆU & THỐNG KÊ THỜI GIAN -->
+        <section class="bg-porcelain-50 rounded-3xl p-6 sm:p-8 shadow-sm border border-porcelain-200 relative overflow-hidden">
+            <!-- Ánh sáng trang trí nhẹ ở góc -->
+            <div class="absolute -right-8 -top-8 w-44 h-44 bg-cobalt-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -left-8 -bottom-8 w-44 h-44 bg-teal-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+                <!-- Cột trái: Thông tin chung -->
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold border border-teal-200/70">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span>Kho lưu trữ ảnh & video năm cuối cấp</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-navy-900 leading-snug">
+                        Những khoảnh khắc đáng nhớ của tập thể <span class="text-cobalt-600 underline decoration-teal-400 decoration-wavy underline-offset-4">Lớp 9/8</span>
+                    </h1>
+                    
+                    <p class="font-handwriting text-2xl sm:text-3xl text-cobalt-700 pt-1">
+                        “Kỷ niệm lớp 9 đáng nhớ nhất”
+                    </p>
+                    
+                    <!-- Các thẻ thông tin chi tiết -->
+                    <div class="flex flex-wrap gap-2.5 pt-2 text-xs sm:text-sm text-navy-600">
+                        <div class="flex items-center gap-2 bg-porcelain-100 px-3.5 py-2 rounded-xl border border-porcelain-200">
+                            <i class="fa-regular fa-envelope text-cobalt-600"></i>
+                            <span class="font-medium text-navy-900">giaanhthin779@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-porcelain-100 px-3.5 py-2 rounded-xl border border-porcelain-200">
+                            <i class="fa-regular fa-calendar-check text-teal-600"></i>
+                            <span>Gửi lúc <strong class="text-navy-900">19:15 • 19/01/2026</strong></span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-porcelain-100 px-3.5 py-2 rounded-xl border border-porcelain-200">
+                            <i class="fa-solid fa-clock-rotate-left text-cobalt-600"></i>
+                            <span>Cập nhật <strong class="text-navy-900">19:16 • 19/01/2026</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thống kê thời gian & Số lượng file -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 sm:gap-4">
+                    <div class="bg-gradient-to-br from-blue-50 to-porcelain-100 p-5 rounded-2xl border border-blue-200/80 text-center flex flex-col justify-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-cobalt-700 mb-1">Đã trôi qua</span>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-cobalt-600" id="days-elapsed-count">326</div>
+                        <span class="text-xs sm:text-sm font-medium text-navy-600 mt-1" id="days-elapsed-label">ngày kể từ lúc gửi</span>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-teal-50/70 to-porcelain-100 p-5 rounded-2xl border border-teal-200/80 text-center flex flex-col justify-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 mb-1">Đã lưu trữ</span>
+                        <div class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">8</div>
+                        <span class="text-xs sm:text-sm font-medium text-navy-600 mt-1">5 ảnh & 3 video</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THANH CHUYỂN ĐỔI DANH MỤC -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-porcelain-50/90 p-3.5 sm:p-4 rounded-2xl border border-porcelain-200 shadow-sm">
+            <!-- Các nút lọc -->
+            <div class="flex flex-wrap items-center gap-2" id="filter-tabs">
+                <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-cobalt-600 text-white shadow-sm">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Tất cả (8)</span>
+                </button>
+                <button onclick="setFilter('image')" data-filter="image" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-porcelain-100 text-navy-600 hover:bg-porcelain-200">
+                    <i class="fa-regular fa-image"></i>
+                    <span>Hình ảnh (5)</span>
+                </button>
+                <button onclick="setFilter('video')" data-filter="video" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-porcelain-100 text-navy-600 hover:bg-porcelain-200">
+                    <i class="fa-solid fa-film"></i>
+                    <span>Video (3)</span>
+                </button>
+                <button onclick="setFilter('timeline')" data-filter="timeline" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-porcelain-100 text-navy-600 hover:bg-porcelain-200">
+                    <i class="fa-solid fa-timeline"></i>
+                    <span>Dòng thời gian (2)</span>
+                </button>
+            </div>
+
+            <!-- Hướng dẫn sử dụng -->
+            <div class="text-xs text-navy-400 flex items-center gap-1.5 px-1">
+                <i class="fa-solid fa-magnifying-glass-plus text-cobalt-600"></i>
+                <span>Bấm vào từng thẻ để xem lớn & tải về máy</span>
+            </div>
+        </section>
+
+        <!-- KHU VỰC HIỂN THỊ THƯ VIỆN ẢNH & VIDEO -->
+        <section id="gallery-section" class="transition-all duration-300">
+            <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7 pt-2">
+                <!-- Danh sách thẻ Polaroid được hiển thị tại đây -->
+            </div>
+        </section>
+
+        <!-- KHU VỰC HIỂN THỊ DÒNG THỜI GIAN LỊCH SỬ -->
+        <section id="timeline-section" class="hidden max-w-3xl mx-auto py-4">
+            <div class="text-center mb-8">
+                <h3 class="font-serif text-2xl font-bold text-navy-900">Lịch Sử Gửi & Lưu Trữ</h3>
+                <p class="text-sm text-navy-600 mt-1">Các mốc thời gian ghi chú và tải ảnh/video của lớp 9/8</p>
+            </div>
+            
+            <div id="timeline-container" class="relative border-l-2 border-cobalt-500/50 ml-4 sm:ml-6 space-y-8 pb-4">
+                <!-- Các mốc lịch sử được hiển thị tại đây -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         4. CHÂN TRANG
+    =========================================== -->
+    <footer class="mt-12 border-t border-porcelain-200 bg-porcelain-50/90 py-6 px-4 text-center">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-navy-400">
+            <p class="flex items-center gap-1.5">
+                <i class="fa-solid fa-school text-cobalt-600"></i>
+                <span>Lưu trữ tập thể <strong class="text-navy-800">Lớp 9/8</strong></span>
+            </p>
+            <p>Đã lưu ngày 19/01/2026</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         5. TRÌNH XEM PHÓNG TO TOÀN MÀN HÌNH (LIGHTBOX)
+    =========================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-navy-900/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6 select-none">
+        <!-- Thanh điều khiển phía trên -->
+        <div class="flex items-center justify-between text-porcelain-100 z-20">
+            <div class="flex items-center gap-3">
+                <span id="lightbox-counter" class="px-3.5 py-1 rounded-full bg-white/10 text-xs sm:text-sm font-medium">
+                    1 / 8
+                </span>
+                <span id="lightbox-type-badge" class="px-3 py-1 rounded-full bg-cobalt-600 text-xs font-semibold">
+                    Hình ảnh
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a id="lightbox-download-btn" href="#" download target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cobalt-600 hover:bg-cobalt-500 text-white text-xs sm:text-sm font-medium transition flex items-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Tải về</span>
+                </a>
+                <button onclick="closeLightbox()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 transition" title="Đóng">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                    <span class="hidden sm:inline">Đóng</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Vùng hiển thị Ảnh / Video chính -->
+        <div class="relative flex-grow flex items-center justify-center my-3 overflow-hidden">
+            <!-- Nút Lùi -->
+            <button onclick="navigateLightbox(-1)" class="absolute left-1 sm:left-4 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/50 hover:bg-cobalt-600 text-white border border-white/20 flex items-center justify-center transition shadow-lg" title="Trước đó">
+                <i class="fa-solid fa-chevron-left text-lg"></i>
+            </button>
+
+            <!-- Khung chứa hình ảnh / video -->
+            <div id="lightbox-media-wrapper" class="max-w-5xl max-h-[75vh] w-full h-full flex items-center justify-center px-10 sm:px-16">
+                <!-- Nội dung được chèn bằng JavaScript -->
+            </div>
+
+            <!-- Nút Tiến -->
+            <button onclick="navigateLightbox(1)" class="absolute right-1 sm:right-4 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/50 hover:bg-cobalt-600 text-white border border-white/20 flex items-center justify-center transition shadow-lg" title="Tiếp theo">
+                <i class="fa-solid fa-chevron-right text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Chú thích phía dưới -->
+        <div class="text-center text-porcelain-200 z-20 pb-1">
+            <p id="lightbox-caption" class="font-handwriting text-2xl sm:text-3xl text-teal-400">
+                “Kỷ niệm lớp 9 đáng nhớ nhất”
+            </p>
+            <p id="lightbox-subcaption" class="text-xs text-porcelain-200/75 mt-1">
+                Lưu lúc 19:16 • 19/01/2026
+            </p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         6. MÃ XỬ LÝ HIỂN THỊ DỮ LIỆU
+    =========================================== -->
+    <script>
+        // Dữ liệu cố định duy nhất của Lớp 9/8
+        const CAPSULE_DATA = {
+            "user_email": "giaanhthin779@gmail.com",
+            "user_class": "98",
+            "created_at": "2026-01-19T12:15:09.772Z",
+            "last_updated": "2026-01-19T12:16:40.316Z",
+            "history": [
+                {
+                    "uploaded_at": "2026-01-19T12:15:09.763Z",
+                    "note": "Kỷ niệm đáng nhớ nhất lớp 9",
+                    "files": []
+                },
+                {
+                    "uploaded_at": "2026-01-19T12:16:39.396Z",
+                    "note": "Kỷ niệm lớp 9 đáng nhớ nhất",
+                    "files": [
+                        "https://res.cloudinary.com/dezypmyyr/video/upload/v1768824988/dxde8oyg7yfdzgt4ulyj.mp4",
+                        "https://res.cloudinary.com/dezypmyyr/video/upload/v1768824989/xgj4cynxaprmuidqi5xn.mp4",
+                        "https://res.cloudinary.com/dezypmyyr/image/upload/v1768824992/g8j5hljcu22hncixxlv3.jpg",
+                        "https://res.cloudinary.com/dezypmyyr/image/upload/v1768824993/nj0knv4fwvq2adr4rrzd.jpg",
+                        "https://res.cloudinary.com/dezypmyyr/image/upload/v1768824995/wpn4befytguq0vuyvkeb.jpg",
+                        "https://res.cloudinary.com/dezypmyyr/image/upload/v1768824995/ixlvb1n58lrxosiagq2f.jpg",
+                        "https://res.cloudinary.com/dezypmyyr/video/upload/v1768824998/szajw3poowddrpscxgij.mp4",
+                        "https://res.cloudinary.com/dezypmyyr/image/upload/v1768824997/owlpiy23t3fjwjcx768x.jpg"
+                    ]
+                }
+            ]
+        };
+
+        let allMediaItems = [];
+        let filteredMediaItems = [];
+        let currentFilter = 'all';
+        let currentLightboxIndex = 0;
+
+        // Các góc nghiêng nhẹ tự nhiên cho thẻ Polaroid
+        const POLAROID_ROTATIONS = ['-1.2deg', '1deg', '-0.7deg', '1.3deg', '0.8deg', '-1.1deg', '0.9deg', '-0.6deg'];
+
+        /**
+         * Định dạng ngày giờ theo múi giờ Việt Nam (UTC+7)
+         */
+        function formatVietnamDateTime(isoString) {
+            const date = new Date(isoString);
+            const optionsDate = { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric' };
+            const optionsTime = { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false };
+
+            const dateStr = new Intl.DateTimeFormat('vi-VN', optionsDate).format(date);
+            const timeStr = new Intl.DateTimeFormat('vi-VN', optionsTime).format(date);
+
+            return {
+                dateStr,
+                timeStr,
+                fullStr: `${timeStr} • ${dateStr}`
+            };
+        }
+
+        /**
+         * Tính số ngày đã trôi qua từ lúc gửi
+         */
+        function calculateDaysElapsed(isoString) {
+            const createdDate = new Date(isoString);
+            const now = new Date();
+            const diffTime = now - createdDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays >= 0 ? diffDays : 0;
+        }
+
+        /**
+         * Nhận diện loại tệp (hình ảnh hoặc video)
+         */
+        function detectMediaType(url) {
+            const lower = url.toLowerCase();
+            if (lower.includes('/video/upload/') || lower.endsWith('.mp4')) {
+                return 'video';
+            }
+            return 'image';
+        }
+
+        /**
+         * Khởi tạo dữ liệu hiển thị
+         */
+        function initCapsule() {
+            const daysElapsed = calculateDaysElapsed(CAPSULE_DATA.created_at);
+            document.getElementById('days-elapsed-count').textContent = daysElapsed;
+            document.getElementById('days-elapsed-label').textContent = daysElapsed >= 365 
+                ? 'ngày (Hơn 1 năm trước)' 
+                : 'ngày kể từ lúc gửi';
+
+            allMediaItems = [];
+            CAPSULE_DATA.history.forEach((entry, hIdx) => {
+                const entryTime = formatVietnamDateTime(entry.uploaded_at);
+                if (Array.isArray(entry.files)) {
+                    entry.files.forEach((fileUrl, fIdx) => {
+                        const type = detectMediaType(fileUrl);
+                        allMediaItems.push({
+                            id: `${hIdx}-${fIdx}`,
+                            url: fileUrl,
+                            type: type,
+                            note: entry.note,
+                            uploadedAt: entryTime.fullStr,
+                            dateOnly: entryTime.dateStr,
+                            timeOnly: entryTime.timeStr,
+                            indexNumber: allMediaItems.length + 1
+                        });
+                    });
+                }
+            });
+
+            renderTimeline(CAPSULE_DATA.history);
+            setFilter('all');
+        }
+
+        /**
+         * Hiển thị lưới thẻ ảnh và video Polaroid
+         */
+        function renderMediaGrid(items) {
+            const grid = document.getElementById('media-grid');
+            grid.innerHTML = '';
+
+            items.forEach((item, idx) => {
+                const rotation = POLAROID_ROTATIONS[idx % POLAROID_ROTATIONS.length];
+                const tapeClass = idx % 2 === 0 ? 'washi-tape-blue' : 'washi-tape-teal';
+                const card = document.createElement('div');
+                card.className = 'polaroid-card rounded-2xl cursor-pointer group flex flex-col justify-between animate-fade-up';
+                card.style.transform = `rotate(${rotation})`;
+                card.style.animationDelay = `${idx * 60}ms`;
+                card.onclick = () => openLightbox(idx);
+
+                const isVideo = item.type === 'video';
+
+                card.innerHTML = `
+                    <div class="${tapeClass}"></div>
+                    
+                    <!-- Khung chứa hình ảnh / video -->
+                    <div class="relative aspect-[4/3] w-full bg-navy-900 rounded-xl overflow-hidden">
+                        ${isVideo ? `
+                            <video 
+                                src="${item.url}#t=0.5" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                                muted 
+                                playsinline 
+                                preload="metadata"
+                                onmouseover="this.play()" 
+                                onmouseout="this.pause(); this.currentTime=0.5;">
+                            </video>
+                            <!-- Nhãn loại tệp: Video -->
+                            <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-teal-600/95 backdrop-blur-sm text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+                                <i class="fa-solid fa-video text-[11px]"></i> Video
+                            </div>
+                            <!-- Biểu tượng phát ở giữa -->
+                            <div class="absolute inset-0 bg-navy-900/25 group-hover:bg-navy-900/10 transition flex items-center justify-center">
+                                <div class="w-12 h-12 rounded-full bg-white/95 text-cobalt-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play text-lg ml-0.5"></i>
+                                </div>
+                            </div>
+                        ` : `
+                            <img 
+                                src="${item.url}" 
+                                alt="Mục lưu trữ #${item.indexNumber}" 
+                                loading="lazy"
+                                onerror="this.src='https://placehold.co/600x450/E6EEF8/1E40AF?text=Anh+Lop+9/8+%23${item.indexNumber}'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <!-- Nhãn loại tệp: Ảnh -->
+                            <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-cobalt-700/85 backdrop-blur-sm text-white text-xs font-medium flex items-center gap-1.5">
+                                <i class="fa-regular fa-image text-[11px]"></i> Ảnh
+                            </div>
+                        `}
+                    </div>
+
+                    <!-- Chú thích dưới chân thẻ ảnh -->
+                    <div class="pt-3.5 px-1 flex items-end justify-between gap-2">
+                        <div class="overflow-hidden">
+                            <p class="font-handwriting text-xl sm:text-2xl text-navy-900 truncate leading-tight">
+                                Khoảnh khắc #${item.indexNumber}
+                            </p>
+                            <p class="text-xs text-navy-400 mt-1 flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock"></i>
+                                <span>${item.timeOnly} • ${item.dateOnly}</span>
+                            </p>
+                        </div>
+                        <span class="text-xs font-serif italic text-cobalt-600 shrink-0 font-semibold">
+                            Lớp 9/8
+                        </span>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * Hiển thị Dòng thời gian lịch sử lưu giữ
+         */
+        function renderTimeline(historyList) {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+
+            historyList.forEach((entry, index) => {
+                const timeInfo = formatVietnamDateTime(entry.uploaded_at);
+                const fileCount = Array.isArray(entry.files) ? entry.files.length : 0;
+                const isFirstInit = fileCount === 0;
+
+                const itemEl = document.createElement('div');
+                itemEl.className = 'relative pl-6 sm:pl-8 animate-fade-up';
+                itemEl.style.animationDelay = `${index * 120}ms`;
+
+                let thumbnailsHtml = '';
+                if (fileCount > 0) {
+                    thumbnailsHtml = `
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 mt-4 pt-3.5 border-t border-porcelain-200">
+                            ${entry.files.map((url) => {
+                                const isVid = detectMediaType(url) === 'video';
+                                const mediaGlobalIdx = allMediaItems.findIndex(m => m.url === url);
+                                return `
+                                    <div onclick="openLightboxByGlobalIndex(${mediaGlobalIdx})" class="relative aspect-square rounded-xl overflow-hidden bg-navy-900 cursor-pointer group border border-porcelain-300">
+                                        ${isVid ? `
+                                            <video src="${url}#t=0.5" class="w-full h-full object-cover" muted preload="metadata"></video>
+                                            <div class="absolute inset-0 bg-navy-900/30 flex items-center justify-center">
+                                                <i class="fa-solid fa-play text-white text-sm"></i>
+                                            </div>
+                                        ` : `
+                                            <img src="${url}" loading="lazy" alt="Ảnh thu nhỏ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                                        `}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                }
+
+                itemEl.innerHTML = `
+                    <!-- Dấu mốc tròn trên trục thời gian -->
+                    <div class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full ${isFirstInit ? 'bg-porcelain-100 border-4 border-teal-500' : 'bg-cobalt-600 border-4 border-porcelain-50'} shadow"></div>
+
+                    <div class="bg-porcelain-50 rounded-2xl p-5 sm:p-6 border border-porcelain-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-50 text-cobalt-700 text-xs font-semibold">
+                                <i class="fa-regular fa-clock"></i>
+                                Lưu lúc ${timeInfo.fullStr}
+                            </span>
+                            <span class="text-xs font-medium text-navy-400">
+                                ${isFirstInit ? 'Tạo ghi chú mở đầu' : `Đã tải lên ${fileCount} mục`}
+                            </span>
+                        </div>
+
+                        <p class="font-handwriting text-2xl sm:text-3xl text-navy-900 mt-1">
+                            “${entry.note}”
+                        </p>
+
+                        ${isFirstInit ? `
+                            <p class="text-xs sm:text-sm text-navy-400 mt-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-nib text-teal-600"></i>
+                                Lời nhắn đầu tiên trước khi tải hình ảnh và video lên.
+                            </p>
+                        ` : thumbnailsHtml}
+                    </div>
+                `;
+
+                container.appendChild(itemEl);
+            });
+        }
+
+        /**
+         * Chuyển đổi danh mục hiển thị
+         */
+        function setFilter(filterType) {
+            currentFilter = filterType;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === filterType;
+                if (isSelected) {
+                    btn.className = 'filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-cobalt-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-porcelain-100 text-navy-600 hover:bg-porcelain-200';
+                }
+            });
+
+            const gallerySection = document.getElementById('gallery-section');
+            const timelineSection = document.getElementById('timeline-section');
+
+            if (filterType === 'timeline') {
+                gallerySection.classList.add('hidden');
+                timelineSection.classList.remove('hidden');
+            } else {
+                timelineSection.classList.add('hidden');
+                gallerySection.classList.remove('hidden');
+
+                if (filterType === 'all') {
+                    filteredMediaItems = [...allMediaItems];
+                } else {
+                    filteredMediaItems = allMediaItems.filter(item => item.type === filterType);
+                }
+                renderMediaGrid(filteredMediaItems);
+            }
+        }
+
+        /**
+         * Mở phong bì lưu trữ
+         */
+        function openCapsule(withConfetti = true) {
+            const overlay = document.getElementById('intro-overlay');
+            overlay.style.opacity = '0';
+            overlay.style.transform = 'scale(1.04)';
+            overlay.style.pointerEvents = 'none';
+
+            if (withConfetti && typeof confetti === 'function') {
+                confetti({
+                    particleCount: 75,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#2563EB', '#14B8A6', '#93C5FD', '#E2E8F0', '#FDE047']
+                });
+            }
+
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 650);
+        }
+
+        /**
+         * Hiển thị lại màn hình phong bì
+         */
+        function replayIntro() {
+            const overlay = document.getElementById('intro-overlay');
+            overlay.classList.remove('hidden');
+            void overlay.offsetWidth;
+            overlay.style.opacity = '1';
+            overlay.style.transform = 'scale(1)';
+            overlay.style.pointerEvents = 'auto';
+        }
+
+        /**
+         * Mở trình xem phóng to toàn màn hình
+         */
+        function openLightbox(index) {
+            if (filteredMediaItems.length === 0) return;
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        /**
+         * Mở trình xem phóng to từ mục Dòng thời gian
+         */
+        function openLightboxByGlobalIndex(globalIdx) {
+            if (globalIdx < 0 || globalIdx >= allMediaItems.length) return;
+            filteredMediaItems = [...allMediaItems];
+            openLightbox(globalIdx);
+        }
+
+        /**
+         * Đóng trình xem phóng to và dừng phát video
+         */
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            const wrapper = document.getElementById('lightbox-media-wrapper');
+            wrapper.innerHTML = '';
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        /**
+         * Chuyển tới hoặc lùi giữa các mục
+         */
+        function navigateLightbox(direction) {
+            if (filteredMediaItems.length <= 1) return;
+            currentLightboxIndex = (currentLightboxIndex + direction + filteredMediaItems.length) % filteredMediaItems.length;
+            updateLightboxContent();
+        }
+
+        /**
+         * Cập nhật nội dung trong trình xem phóng to
+         */
+        function updateLightboxContent() {
+            const item = filteredMediaItems[currentLightboxIndex];
+            if (!item) return;
+
+            const wrapper = document.getElementById('lightbox-media-wrapper');
+            const counter = document.getElementById('lightbox-counter');
+            const badge = document.getElementById('lightbox-type-badge');
+            const downloadBtn = document.getElementById('lightbox-download-btn');
+            const caption = document.getElementById('lightbox-caption');
+            const subcaption = document.getElementById('lightbox-subcaption');
+
+            counter.textContent = `${currentLightboxIndex + 1} / ${filteredMediaItems.length}`;
+            badge.textContent = item.type === 'video' ? 'Video' : 'Hình ảnh';
+            badge.className = item.type === 'video' 
+                ? 'px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-semibold'
+                : 'px-3 py-1 rounded-full bg-cobalt-600 text-white text-xs font-semibold';
+
+            // Tạo đường dẫn tải tệp trực tiếp về máy
+            let downloadUrl = item.url;
+            if (downloadUrl.includes('res.cloudinary.com') && downloadUrl.includes('/upload/')) {
+                downloadUrl = downloadUrl.replace('/upload/', '/upload/fl_attachment/');
+            }
+            downloadBtn.href = downloadUrl;
+
+            caption.textContent = `“${item.note}” — Khoảnh khắc #${item.indexNumber}`;
+            subcaption.textContent = `Lưu lúc ${item.uploadedAt}`;
+
+            if (item.type === 'video') {
+                wrapper.innerHTML = `
+                    <video 
+                        src="${item.url}" 
+                        controls 
+                        autoplay 
+                        playsinline
+                        class="max-h-[72vh] max-w-full rounded-2xl shadow-2xl border border-white/15 bg-black">
+                    </video>
+                `;
+            } else {
+                wrapper.innerHTML = `
+                    <img 
+                        src="${item.url}" 
+                        alt="Khoảnh khắc #${item.indexNumber}" 
+                        class="max-h-[72vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/15"
+                    />
+                `;
+            }
+        }
+
+        // Hỗ trợ phím tắt (ESC, Mũi tên trái/phải) khi xem phóng to
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox-modal');
+            if (!lightbox.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+            }
+        });
+
+        // Hỗ trợ thao tác vuốt cảm ứng trên điện thoại
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const lightboxEl = document.getElementById('lightbox-modal');
+        lightboxEl.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightboxEl.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) navigateLightbox(1);
+            if (touchEndX > touchStartX + 50) navigateLightbox(-1);
+        }, { passive: true });
+
+        // Khởi chạy trang
+        window.addEventListener('DOMContentLoaded', initCapsule);
+    </script>
+</body>
+</html>
